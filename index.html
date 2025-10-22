@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Guess the number</title>
+<meta name="google-site-verification" content="Z0zomscNwlEuCfYymTFyK-1TJCLRzrjKlNWXRoM6ERs" />
+<meta name="keyword" content="GTN,guessthenum">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" href="policy.html" hreflang="en" title="Privacy Policy">
+</head>
+<body>
+<center>
+  <h1>Guess the number from 1 to 10 .....</h1>
+  <input id="guessnumber" type="number" placeholder="Enter the number here.">
+  <button onclick="check()">Check</button>
+  <p id="result">You are Wrong/Right</p>
+  <p id="score">Turns: 10</p>
+
+  <!-- 🎵 Winning sound -->
+  <audio id="winSound" src="C:\Users\DELL\Downloads\mixkit-cheering-crowd-loud-whistle-610.wav"></audio>
+</center>
+
+<script>
+  // Selecting elements
+  var guessnumber = document.getElementById("guessnumber");
+  var result = document.getElementById("result");
+  var score = document.getElementById("score");
+  var winSound = document.getElementById("winSound");
+
+  var randomNumber = Math.floor(Math.random() * 10) + 1;
+  var totalscore = 10;
+
+  function check() {
+    var enterednumber = Number(guessnumber.value);
+
+    if (enterednumber === randomNumber) {
+      result.textContent = "Right ✅";
+      alert("YOU WON! The number was " + randomNumber);
+      winSound.play();
+
+      // Restart game after win
+      restartGame();
+    } 
+    else {
+      totalscore--;
+      score.textContent = "Turns: " + totalscore;
+      result.textContent = "Wrong ❌";
+    }
+
+    // Restart game if turns become 0
+    if (totalscore === 0) {
+      alert("GAME OVER 😢 The number was " + randomNumber);
+      restartGame();
+    }
+  }
+
+  function restartGame() {
+    // Reset variables
+    totalscore = 10;
+    randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    // Reset text and input
+    score.textContent = "Turns: " + totalscore;
+    result.textContent = "New Game Started! 🎮";
+    guessnumber.value = "";
+  }
+</script>
+</body>
+</html>
